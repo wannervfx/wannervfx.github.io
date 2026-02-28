@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebX - Wanner.F.Studio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0a0a;
+      --bg-secondary: #141414;
+      --text-primary: #ffffff;
+      --accent-blue: #00d4ff;
+      --accent-gold: #ffb800;
+    }
+    
+    * { box-sizing: border-box; }
+    
+    html, body { 
+      height: 100%; 
+      margin: 0; 
+      padding: 0;
+      background: var(--bg-primary);
+    }
+    
+    .app-wrapper {
+      height: 100%;
+      width: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: var(--bg-primary);
+    }
+    
+    .font-display { font-family: 'Bebas Neue', sans-serif; }
+    .font-body { font-family: 'Inter', sans-serif; }
+    
+    .glow-blue { 
+      text-shadow: 0 0 40px rgba(0, 212, 255, 0.5), 0 0 80px rgba(0, 212, 255, 0.3);
+    }
+    
+    .glow-gold { 
+      text-shadow: 0 0 40px rgba(255, 184, 0, 0.5), 0 0 80px rgba(255, 184, 0, 0.3);
+    }
+    
+    .card-glow-blue {
+      box-shadow: 0 0 60px rgba(0, 212, 255, 0.15), inset 0 1px 0 rgba(0, 212, 255, 0.1);
+    }
+    
+    .card-glow-gold {
+      box-shadow: 0 0 60px rgba(255, 184, 0, 0.15), inset 0 1px 0 rgba(255, 184, 0, 0.1);
+    }
+    
+    .gradient-line {
+      background: linear-gradient(90deg, transparent, var(--accent-blue), var(--accent-gold), transparent);
+      height: 1px;
+    }
+    
+    .hero-bg {
+      background: 
+        radial-gradient(ellipse at 20% 20%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(255, 184, 0, 0.08) 0%, transparent 50%),
+        var(--bg-primary);
+    }
+    
+    .grid-overlay {
+      background-image: 
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), #0099cc);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(0, 212, 255, 0.4);
+    }
+    
+    .btn-gold {
+      background: linear-gradient(135deg, var(--accent-gold), #cc9500);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(255, 184, 0, 0.4);
+    }
+    
+    input, textarea, select {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: all 0.3s ease;
+    }
+    
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+    }
+    
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .animate-pulse-glow {
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+    
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+    
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    
+    .fade-in {
+      animation: fadeIn 0.8s ease-out forwards;
+      opacity: 0;
+    }
+    
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+    
+    .slide-up {
+      animation: slideUp 0.8s ease-out forwards;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    
+    @keyframes slideUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      color: white;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      z-index: 1000;
+      transform: translateX(150%);
+      transition: transform 0.3s ease;
+    }
+    
+    .toast.show {
+      transform: translateX(0);
+    }
+    
+    .toast.success {
+      background: linear-gradient(135deg, #10b981, #059669);
+    }
+    
+    .toast.error {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full">
+  <div class="app-wrapper font-body text-white"><!-- Hero Section -->
+   <header class="hero-bg grid-overlay relative min-h-[90%] flex flex-col justify-center items-center px-6 py-20"><!-- Decorative Elements -->
+    <div class="absolute top-10 left-10 w-20 h-20 border border-cyan-500/20 rotate-45 animate-float"></div>
+    <div class="absolute bottom-20 right-10 w-16 h-16 border border-amber-500/20 rotate-12 animate-float stagger-2"></div>
+    <div class="absolute top-1/3 right-20 w-2 h-2 bg-cyan-400 rounded-full animate-pulse-glow"></div>
+    <div class="absolute bottom-1/3 left-20 w-2 h-2 bg-amber-400 rounded-full animate-pulse-glow stagger-1"></div><!-- Logo Mark -->
+    <div class="fade-in mb-8">
+     <svg width="80" height="80" viewbox="0 0 80 80" class="animate-float"><polygon points="40,5 75,25 75,55 40,75 5,55 5,25" fill="none" stroke="url(#heroGradient)" stroke-width="2" /> <text x="40" y="48" text-anchor="middle" class="font-display" fill="white" font-size="24">
+       WX
+      </text> <defs>
+       <lineargradient id="heroGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#00d4ff" />
+        <stop offset="100%" stop-color="#ffb800" />
+       </lineargradient>
+      </defs>
+     </svg>
+    </div><!-- Main Title -->
+    <h1 id="hero-title" class="font-display text-6xl md:text-8xl lg:text-9xl tracking-wider text-center slide-up"><span class="text-cyan-400 glow-blue">WEB</span><span class="text-amber-400 glow-gold">X</span> <span class="block text-3xl md:text-5xl lg:text-6xl text-white mt-2">THE NEXT PHASE</span></h1><!-- Subtitle -->
+    <p id="hero-subtitle" class="slide-up stagger-1 mt-6 text-lg md:text-xl text-gray-400 tracking-widest uppercase text-center">A Wanner.F.Studio Production • Managed by Felix Thomas</p><!-- Gradient Line -->
+    <div class="gradient-line w-64 md:w-96 mt-10 fade-in stagger-2"></div><!-- Scroll Indicator -->
+    <div class="absolute bottom-10 fade-in stagger-3">
+     <div class="flex flex-col items-center text-gray-500"><span class="text-xs tracking-widest uppercase mb-2">Explore</span>
+      <svg width="24" height="24" class="animate-bounce"><path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="2" fill="none" />
+      </svg>
+     </div>
+    </div>
+   </header><!-- Services Section -->
+   <section class="py-24 px-6" style="background: var(--bg-secondary);">
+    <div class="max-w-6xl mx-auto"><!-- Section Header -->
+     <div class="text-center mb-16"><span class="text-cyan-400 text-sm tracking-widest uppercase font-medium">Services</span>
+      <h2 class="font-display text-4xl md:text-6xl mt-4 tracking-wide">COMING SOON</h2>
+      <div class="gradient-line w-32 mx-auto mt-6"></div>
+     </div><!-- Service Cards -->
+     <div class="grid md:grid-cols-2 gap-8"><!-- Electrical Services -->
+      <div class="card-glow-blue rounded-2xl p-8 md:p-10 border border-cyan-500/20 hover:border-cyan-500/40 transition-all duration-500 group" style="background: linear-gradient(135deg, rgba(0,212,255,0.05), transparent);"><!-- Icon -->
+       <div class="w-16 h-16 rounded-xl bg-cyan-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+        <svg width="32" height="32" viewbox="0 0 32 32" class="text-cyan-400"><path d="M18 2L6 18h8v12l12-16h-8V2z" fill="currentColor" />
+        </svg>
+       </div><span class="text-cyan-400 text-xs tracking-widest uppercase font-medium">Electrical</span>
+       <h3 id="electrical-title" class="font-display text-3xl md:text-4xl mt-2 tracking-wide">HIGH-VOLTAGE SOLUTIONS</h3>
+       <p class="text-gray-400 mt-4 leading-relaxed">Professional electrical infrastructure, installations, and repairs. From residential wiring to commercial power systems — engineered for reliability and safety.</p>
+       <ul class="mt-6 space-y-3">
+        <li class="flex items-center text-gray-300"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full mr-3"></span> Residential &amp; Commercial Wiring</li>
+        <li class="flex items-center text-gray-300"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full mr-3"></span> Power System Installation</li>
+        <li class="flex items-center text-gray-300"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full mr-3"></span> Safety Inspections &amp; Repairs</li>
+       </ul>
+       <div class="mt-8 inline-flex items-center text-cyan-400 font-medium group-hover:translate-x-2 transition-transform"><span>Launching Soon</span>
+        <svg width="20" height="20" class="ml-2"><path d="M5 10h10M11 6l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none" />
+        </svg>
+       </div>
+      </div><!-- Discord Services -->
+      <div class="card-glow-gold rounded-2xl p-8 md:p-10 border border-amber-500/20 hover:border-amber-500/40 transition-all duration-500 group" style="background: linear-gradient(135deg, rgba(255,184,0,0.05), transparent);"><!-- Icon -->
+       <div class="w-16 h-16 rounded-xl bg-amber-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+        <svg width="32" height="32" viewbox="0 0 32 32" class="text-amber-400"><path d="M26.4 6.1c-1.9-.9-3.9-1.5-6-1.9-.3.5-.6 1.1-.8 1.7-2.2-.3-4.4-.3-6.6 0-.2-.6-.5-1.2-.8-1.7-2.1.4-4.1 1-6 1.9C2.4 12.1 1.2 17.9 1.8 23.6c2.5 1.8 4.9 2.9 7.2 3.6.6-.8 1.1-1.6 1.5-2.5-.8-.3-1.6-.7-2.4-1.1.2-.1.4-.3.6-.4 4.6 2.1 9.6 2.1 14.2 0 .2.1.4.3.6.4-.8.5-1.5.8-2.4 1.1.4.9.9 1.7 1.5 2.5 2.3-.7 4.7-1.8 7.2-3.6.7-6.7-1.2-12.5-5.4-17.5zM11.1 20.1c-1.5 0-2.8-1.4-2.8-3.1s1.2-3.1 2.8-3.1 2.8 1.4 2.8 3.1-1.2 3.1-2.8 3.1zm9.8 0c-1.5 0-2.8-1.4-2.8-3.1s1.2-3.1 2.8-3.1 2.8 1.4 2.8 3.1-1.3 3.1-2.8 3.1z" fill="currentColor" />
+        </svg>
+       </div><span class="text-amber-400 text-xs tracking-widest uppercase font-medium">Digital</span>
+       <h3 id="discord-title" class="font-display text-3xl md:text-4xl mt-2 tracking-wide">DISCORD ARCHITECTURE</h3>
+       <p class="text-gray-400 mt-4 leading-relaxed">Expert server construction and community growth strategies. Building digital spaces that engage, retain, and scale — from concept to thriving community.</p>
+       <ul class="mt-6 space-y-3">
+        <li class="flex items-center text-gray-300"><span class="w-1.5 h-1.5 bg-amber-400 rounded-full mr-3"></span> Custom Server Architecture</li>
+        <li class="flex items-center text-gray-300"><span class="w-1.5 h-1.5 bg-amber-400 rounded-full mr-3"></span> Bot Integration &amp; Automation</li>
+        <li class="flex items-center text-gray-300"><span class="w-1.5 h-1.5 bg-amber-400 rounded-full mr-3"></span> Community Growth Strategy</li>
+       </ul>
+       <div class="mt-8 inline-flex items-center text-amber-400 font-medium group-hover:translate-x-2 transition-transform"><span>Launching Soon</span>
+        <svg width="20" height="20" class="ml-2"><path d="M5 10h10M11 6l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none" />
+        </svg>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- About / The Who Section -->
+   <section class="py-24 px-6 relative" style="background: var(--bg-primary);">
+    <div class="absolute inset-0 grid-overlay opacity-50"></div>
+    <div class="max-w-4xl mx-auto relative"><!-- Section Header -->
+     <div class="text-center mb-16"><span class="text-amber-400 text-sm tracking-widest uppercase font-medium">The Founder</span>
+      <h2 class="font-display text-4xl md:text-6xl mt-4 tracking-wide">THE VISION</h2>
+      <div class="gradient-line w-32 mx-auto mt-6"></div>
+     </div><!-- Bio Card -->
+     <div class="relative rounded-3xl p-10 md:p-14 border border-white/10" style="background: linear-gradient(135deg, var(--bg-secondary), var(--bg-primary));"><!-- Decorative Corner -->
+      <div class="absolute top-0 right-0 w-32 h-32">
+       <svg viewbox="0 0 100 100" class="w-full h-full opacity-10"><path d="M100 0v100H0" fill="none" stroke="url(#cornerGrad)" stroke-width="1" /> <defs>
+         <lineargradient id="cornerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#00d4ff" />
+          <stop offset="100%" stop-color="#ffb800" />
+         </lineargradient>
+        </defs>
+       </svg>
+      </div><!-- Avatar -->
+      <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
+       <div class="w-32 h-32 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-amber-500/20 flex items-center justify-center border border-white/10 flex-shrink-0"><span class="font-display text-5xl bg-gradient-to-r from-cyan-400 to-amber-400 bg-clip-text text-transparent">FT</span>
+       </div>
+       <div>
+        <h3 id="founder-name" class="font-display text-3xl md:text-4xl tracking-wide">FELIX THOMAS</h3>
+        <p class="text-gray-400 mt-1 tracking-widest uppercase text-sm">Founder • Wanner.F.Studio</p>
+        <p id="founder-bio" class="text-gray-300 mt-6 leading-relaxed text-lg">Where modern work ethic meets digital innovation. Felix Thomas brings a unique fusion of technical expertise and creative vision to every project. From powering physical infrastructure to architecting digital communities, the mission is singular: <span class="text-cyan-400">build systems that last</span> and <span class="text-amber-400">communities that thrive</span>.</p>
+        <div class="flex flex-wrap gap-4 mt-8"><span class="px-4 py-2 rounded-full text-sm border border-cyan-500/30 text-cyan-400">Electrical Engineering</span> <span class="px-4 py-2 rounded-full text-sm border border-amber-500/30 text-amber-400">Community Building</span> <span class="px-4 py-2 rounded-full text-sm border border-white/20 text-gray-300">Digital Strategy</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact / Join Section -->
+   <section class="py-24 px-6" style="background: var(--bg-secondary);">
+    <div class="max-w-4xl mx-auto"><!-- Section Header -->
+     <div class="text-center mb-16"><span class="text-cyan-400 text-sm tracking-widest uppercase font-medium">Connect</span>
+      <h2 class="font-display text-4xl md:text-6xl mt-4 tracking-wide">JOIN THE NETWORK</h2>
+      <div class="gradient-line w-32 mx-auto mt-6"></div>
+      <p class="text-gray-400 mt-6 max-w-2xl mx-auto">Be first to know when we launch. Join our Discord community or send an early inquiry.</p>
+     </div>
+     <div class="grid md:grid-cols-2 gap-8"><!-- Discord CTA -->
+      <div class="rounded-2xl p-8 border border-amber-500/20 text-center" style="background: linear-gradient(135deg, rgba(255,184,0,0.05), transparent);">
+       <div class="w-20 h-20 rounded-2xl bg-amber-500/10 flex items-center justify-center mx-auto mb-6">
+        <svg width="40" height="40" viewbox="0 0 32 32" class="text-amber-400"><path d="M26.4 6.1c-1.9-.9-3.9-1.5-6-1.9-.3.5-.6 1.1-.8 1.7-2.2-.3-4.4-.3-6.6 0-.2-.6-.5-1.2-.8-1.7-2.1.4-4.1 1-6 1.9C2.4 12.1 1.2 17.9 1.8 23.6c2.5 1.8 4.9 2.9 7.2 3.6.6-.8 1.1-1.6 1.5-2.5-.8-.3-1.6-.7-2.4-1.1.2-.1.4-.3.6-.4 4.6 2.1 9.6 2.1 14.2 0 .2.1.4.3.6.4-.8.5-1.5.8-2.4 1.1.4.9.9 1.7 1.5 2.5 2.3-.7 4.7-1.8 7.2-3.6.7-6.7-1.2-12.5-5.4-17.5zM11.1 20.1c-1.5 0-2.8-1.4-2.8-3.1s1.2-3.1 2.8-3.1 2.8 1.4 2.8 3.1-1.2 3.1-2.8 3.1zm9.8 0c-1.5 0-2.8-1.4-2.8-3.1s1.2-3.1 2.8-3.1 2.8 1.4 2.8 3.1-1.3 3.1-2.8 3.1z" fill="currentColor" />
+        </svg>
+       </div>
+       <h3 class="font-display text-2xl tracking-wide">DISCORD COMMUNITY</h3>
+       <p class="text-gray-400 mt-3 mb-6">Join the conversation. Get updates, connect with the team, and be part of the journey.</p><a href="https://discord.gg/webx" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center px-8 py-4 rounded-xl font-semibold text-black tracking-wide"> <span>Join Discord</span>
+        <svg width="20" height="20" class="ml-2"><path d="M5 10h10M11 6l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none" />
+        </svg></a>
+      </div><!-- Contact Form -->
+      <div class="rounded-2xl p-8 border border-cyan-500/20" style="background: linear-gradient(135deg, rgba(0,212,255,0.05), transparent);">
+       <h3 class="font-display text-2xl tracking-wide text-center mb-6">EARLY INQUIRY</h3>
+       <form id="contact-form" class="space-y-4">
+        <div><label for="name" class="block text-sm text-gray-400 mb-2 tracking-wide">Name</label> <input type="text" id="name" name="name" required placeholder="Your name" class="w-full px-4 py-3 rounded-xl text-white placeholder-gray-500">
+        </div>
+        <div><label for="email" class="block text-sm text-gray-400 mb-2 tracking-wide">Email</label> <input type="email" id="email" name="email" required placeholder="your@email.com" class="w-full px-4 py-3 rounded-xl text-white placeholder-gray-500">
+        </div>
+        <div><label for="service" class="block text-sm text-gray-400 mb-2 tracking-wide">Interest</label> <select id="service" name="service" class="w-full px-4 py-3 rounded-xl text-white"> <option value="electrical">Electrical Services</option> <option value="discord">Discord Development</option> <option value="both">Both Services</option> <option value="general">General Inquiry</option> </select>
+        </div>
+        <div><label for="message" class="block text-sm text-gray-400 mb-2 tracking-wide">Message</label> <textarea id="message" name="message" rows="3" placeholder="Tell us about your project..." class="w-full px-4 py-3 rounded-xl text-white placeholder-gray-500 resize-none"></textarea>
+        </div><button type="submit" id="submit-btn" class="btn-primary w-full py-4 rounded-xl font-semibold tracking-wide flex items-center justify-center"> <span id="btn-text">Send Inquiry</span>
+         <svg id="btn-spinner" class="hidden ml-2 animate-spin" width="20" height="20" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" opacity="0.3" /> <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" />
+         </svg></button>
+       </form>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="py-12 px-6 border-t border-white/5" style="background: var(--bg-primary);">
+    <div class="max-w-6xl mx-auto">
+     <div class="flex flex-col md:flex-row items-center justify-between gap-6"><!-- Logo -->
+      <div class="flex items-center gap-4">
+       <svg width="40" height="40" viewbox="0 0 80 80"><polygon points="40,5 75,25 75,55 40,75 5,55 5,25" fill="none" stroke="url(#footerGrad)" stroke-width="2" /> <text x="40" y="48" text-anchor="middle" class="font-display" fill="white" font-size="16">
+         WX
+        </text> <defs>
+         <lineargradient id="footerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#00d4ff" />
+          <stop offset="100%" stop-color="#ffb800" />
+         </lineargradient>
+        </defs>
+       </svg>
+       <div><span class="font-display text-xl tracking-wide">WEBX</span>
+        <p class="text-gray-500 text-xs">Wanner.F.Studio</p>
+       </div>
+      </div><!-- Copyright -->
+      <div class="text-center md:text-right">
+       <p class="text-gray-500 text-sm">© Wanner.F.Studio 2026</p>
+       <p class="text-gray-600 text-xs mt-1">Designed by WebX</p>
+      </div>
+     </div>
+    </div>
+   </footer><!-- Toast Notification -->
+   <div id="toast" class="toast"></div>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      hero_title: 'WEBX: THE NEXT PHASE',
+      hero_subtitle: 'A Wanner.F.Studio Production • Managed by Felix Thomas',
+      electrical_title: 'HIGH-VOLTAGE SOLUTIONS',
+      discord_title: 'DISCORD ARCHITECTURE',
+      founder_name: 'FELIX THOMAS',
+      founder_bio: 'Where modern work ethic meets digital innovation. Felix Thomas brings a unique fusion of technical expertise and creative vision to every project. From powering physical infrastructure to architecting digital communities, the mission is singular: build systems that last and communities that thrive.',
+      background_color: '#0a0a0a',
+      surface_color: '#141414',
+      text_color: '#ffffff',
+      primary_action_color: '#00d4ff',
+      secondary_action_color: '#ffb800'
+    };
+    
+    // Toast notification function
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = `toast ${type} show`;
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 4000);
+    }
+    
+    // Data SDK Handler
+    const dataHandler = {
+      onDataChanged(data) {
+        // Write-only form - no need to display submitted data
+      }
+    };
+    
+    // Element SDK initialization
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          // Update hero section
+          const heroTitle = document.getElementById('hero-title');
+          const title = config.hero_title || defaultConfig.hero_title;
+          if (title.includes(':')) {
+            const [first, second] = title.split(':');
+            heroTitle.innerHTML = `<span class="text-cyan-400 glow-blue">${first.substring(0,3)}</span><span class="text-amber-400 glow-gold">${first.substring(3)}</span><span class="block text-3xl md:text-5xl lg:text-6xl text-white mt-2">${second.trim()}</span>`;
+          }
+          
+          document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+          document.getElementById('electrical-title').textContent = config.electrical_title || defaultConfig.electrical_title;
+          document.getElementById('discord-title').textContent = config.discord_title || defaultConfig.discord_title;
+          document.getElementById('founder-name').textContent = config.founder_name || defaultConfig.founder_name;
+          document.getElementById('founder-bio').innerHTML = (config.founder_bio || defaultConfig.founder_bio).replace(
+            /build systems that last/g, '<span class="text-cyan-400">build systems that last</span>'
+          ).replace(
+            /communities that thrive/g, '<span class="text-amber-400">communities that thrive</span>'
+          );
+          
+          // Apply colors
+          document.documentElement.style.setProperty('--bg-primary', config.background_color || defaultConfig.background_color);
+          document.documentElement.style.setProperty('--bg-secondary', config.surface_color || defaultConfig.surface_color);
+          document.documentElement.style.setProperty('--text-primary', config.text_color || defaultConfig.text_color);
+          document.documentElement.style.setProperty('--accent-blue', config.primary_action_color || defaultConfig.primary_action_color);
+          document.documentElement.style.setProperty('--accent-gold', config.secondary_action_color || defaultConfig.secondary_action_color);
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => window.elementSdk.setConfig({ background_color: value })
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => window.elementSdk.setConfig({ surface_color: value })
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => window.elementSdk.setConfig({ text_color: value })
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => window.elementSdk.setConfig({ primary_action_color: value })
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => window.elementSdk.setConfig({ secondary_action_color: value })
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['hero_title', config.hero_title || defaultConfig.hero_title],
+          ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+          ['electrical_title', config.electrical_title || defaultConfig.electrical_title],
+          ['discord_title', config.discord_title || defaultConfig.discord_title],
+          ['founder_name', config.founder_name || defaultConfig.founder_name],
+          ['founder_bio', config.founder_bio || defaultConfig.founder_bio]
+        ])
+      });
+    }
+    
+    // Initialize Data SDK
+    async function initDataSdk() {
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error('Failed to initialize data SDK');
+        }
+      }
+    }
+    
+    initDataSdk();
+    
+    // Form submission handler
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('submit-btn');
+      const btnText = document.getElementById('btn-text');
+      const btnSpinner = document.getElementById('btn-spinner');
+      
+      // Show loading state
+      submitBtn.disabled = true;
+      btnText.textContent = 'Sending...';
+      btnSpinner.classList.remove('hidden');
+      
+      const formData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        service_interest: document.getElementById('service').value,
+        message: document.getElementById('message').value || '',
+        submitted_at: new Date().toISOString()
+      };
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.create(formData);
+        
+        if (result.isOk) {
+          showToast('Thank you! Your inquiry has been submitted.', 'success');
+          e.target.reset();
+        } else {
+          showToast('Something went wrong. Please try again.', 'error');
+        }
+      } else {
+        showToast('Thank you! Your inquiry has been received.', 'success');
+        e.target.reset();
+      }
+      
+      // Reset button state
+      submitBtn.disabled = false;
+      btnText.textContent = 'Send Inquiry';
+      btnSpinner.classList.add('hidden');
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d50f86d122bc08d',t:'MTc3MjI5MjcwMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
